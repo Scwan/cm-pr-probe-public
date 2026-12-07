@@ -1,0 +1,13 @@
+name: check
+on:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: wait, and fail where the branch says so
+        env:
+          HEAD: ${{ github.head_ref }}
+        run: |
+          sleep 45
+          case "$HEAD" in *fail*) echo "the branch asks for a failure"; exit 1;; esac
